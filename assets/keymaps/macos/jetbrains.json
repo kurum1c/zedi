@@ -91,7 +91,6 @@
       "cmd-j": "editor::Hover",
       "alt-space": "lsp_locations::QuickDefinition",
       "cmd-p": "editor::ShowSignatureHelp",
-      "cmd-\\": "assistant::InlineAssist",
       "ctrl-alt-h": "call_hierarchy::ShowIncomingCalls",
       "f3": "editor::ToggleBookmark",
       "alt-f3": "editor::ToggleBookmarkWithLabel",

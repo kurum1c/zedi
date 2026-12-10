@@ -85,7 +85,6 @@
       "ctrl-q": "editor::Hover",
       "ctrl-shift-i": "lsp_locations::QuickDefinition",
       "ctrl-p": "editor::ShowSignatureHelp",
-      "ctrl-\\": "assistant::InlineAssist",
       "ctrl-alt-h": "call_hierarchy::ShowIncomingCalls",
       "f11": "editor::ToggleBookmark",
       "ctrl-f11": "editor::ToggleBookmarkWithLabel",
