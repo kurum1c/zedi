@@ -35,7 +35,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'mor9x/zedi'
+    if: github.repository == 'kurum1c/zedi'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:

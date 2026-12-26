@@ -79,7 +79,7 @@ Zedi keeps its own app name (`Zedi`), config and data directories (`~/.config/ze
 
 ## Download
 
-Every week, after syncing with upstream Zed, a new build for Apple silicon Macs is published to [Releases](https://github.com/mor9x/zedi/releases/latest). Download `Zedi-<version>-<date>-macos-aarch64.zip`, unzip it, and move `Zedi.app` to `/Applications`. The app isn't notarized, so clear the quarantine flag once before opening it:
+Every week, after syncing with upstream Zed, a new build for Apple silicon Macs is published to [Releases](https://github.com/kurum1c/zedi/releases/latest). Download `Zedi-<version>-<date>-macos-aarch64.zip`, unzip it, and move `Zedi.app` to `/Applications`. The app isn't notarized, so clear the quarantine flag once before opening it:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Zedi.app

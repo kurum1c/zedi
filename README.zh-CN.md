@@ -79,7 +79,7 @@ Zedi 使用独立的应用名（`Zedi`）、配置与数据目录（macOS 下为
 
 ## 下载
 
-每周和上游 Zed 同步之后，会自动编译一版给 Apple 芯片 Mac 用的 Zedi，发布在 [Releases](https://github.com/mor9x/zedi/releases/latest)。下载 `Zedi-<版本>-<日期>-macos-aarch64.zip`，解压后把 `Zedi.app` 放进 `/Applications`。这个包没有经过苹果公证，第一次打开前先去掉隔离标记：
+每周和上游 Zed 同步之后，会自动编译一版给 Apple 芯片 Mac 用的 Zedi，发布在 [Releases](https://github.com/kurum1c/zedi/releases/latest)。下载 `Zedi-<版本>-<日期>-macos-aarch64.zip`，解压后把 `Zedi.app` 放进 `/Applications`。这个包没有经过苹果公证，第一次打开前先去掉隔离标记：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Zedi.app
