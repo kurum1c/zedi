@@ -411,7 +411,7 @@ struct RecentLocationsDelegate {
     /// Each listed row's file, with enough of its path to tell apart files of
     /// the same name.
     file_labels: Vec<SharedString>,
-    candidates: Arc<[StringMatchCandidate]>,
+    candidates: Arc<Vec<StringMatchCandidate>>,
     /// Indices into the listed rows, in the order shown.
     matches: Vec<usize>,
     selected_index: usize,
@@ -425,7 +425,7 @@ impl RecentLocationsDelegate {
             changed,
             changed_only: false,
             file_labels: Vec::new(),
-            candidates: Arc::from([]),
+            candidates: Arc::default(),
             matches: Vec::new(),
             selected_index: 0,
         };
@@ -460,7 +460,7 @@ impl RecentLocationsDelegate {
             .collect();
         self.matches = (0..rows.len()).collect();
         self.file_labels = file_labels;
-        self.candidates = candidates;
+        self.candidates = Arc::new(candidates);
         self.selected_index = 0;
     }
 
@@ -562,13 +562,14 @@ impl PickerDelegate for RecentLocationsDelegate {
             let matches = if query.is_empty() {
                 (0..candidates.len()).collect()
             } else {
+                let max_results = candidates.len();
                 let string_matches = fuzzy::match_strings(
-                    &candidates,
+                    candidates,
                     &query,
                     false,
                     true,
-                    candidates.len(),
-                    &Default::default(),
+                    max_results,
+                    Default::default(),
                     cx.background_executor().clone(),
                 )
                 .await;

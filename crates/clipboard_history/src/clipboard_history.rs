@@ -206,7 +206,7 @@ fn highlight_as(buffer: &Entity<Buffer>, path: PathBuf, project: &Entity<Project
 struct PasteFromHistoryDelegate {
     target: WeakEntity<Editor>,
     entries: Vec<Entry>,
-    candidates: Arc<[StringMatchCandidate]>,
+    candidates: Arc<Vec<StringMatchCandidate>>,
     /// Indices into the entries, in the order shown.
     matches: Vec<usize>,
     selected_index: usize,
@@ -229,7 +229,7 @@ impl PasteFromHistoryDelegate {
             target,
             matches: (0..entries.len()).collect(),
             entries,
-            candidates,
+            candidates: Arc::new(candidates),
             selected_index: 0,
         }
     }
@@ -287,13 +287,14 @@ impl PickerDelegate for PasteFromHistoryDelegate {
             let matches = if query.is_empty() {
                 (0..candidates.len()).collect()
             } else {
+                let max_results = candidates.len();
                 let string_matches = fuzzy::match_strings(
-                    &candidates,
+                    candidates,
                     &query,
                     false,
                     true,
-                    candidates.len(),
-                    &Default::default(),
+                    max_results,
+                    Default::default(),
                     cx.background_executor().clone(),
                 )
                 .await;

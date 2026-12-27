@@ -501,7 +501,7 @@ struct SearchEverywhereDelegate {
     symbol_matches: Vec<StringMatch>,
     previous_focus_handle: Option<FocusHandle>,
     actions: Vec<ActionEntry>,
-    action_candidates: Arc<[StringMatchCandidate]>,
+    action_candidates: Arc<Vec<StringMatchCandidate>>,
     action_matches: Vec<StringMatch>,
     text_matches: Vec<TextMatch>,
     entries: Vec<Entry>,
@@ -547,7 +547,7 @@ impl SearchEverywhereDelegate {
             symbol_matches: Vec::new(),
             previous_focus_handle,
             actions,
-            action_candidates,
+            action_candidates: Arc::new(action_candidates),
             action_matches: Vec::new(),
             text_matches: Vec::new(),
             entries: Vec::new(),
@@ -654,12 +654,12 @@ impl SearchEverywhereDelegate {
         let executor = cx.background_executor().clone();
         cx.background_spawn(async move {
             fuzzy_nucleo::match_path_sets(
-                candidate_sets.as_slice(),
+                candidate_sets,
                 &query,
                 &relative_to,
                 fuzzy_nucleo::PathMatchOptions {
                     max_results: fuzzy_nucleo::MaxResults::limit::<MAX_TAB_RESULTS>(),
-                    cancel_flag: Some(&cancel_flag),
+                    cancel_flag: Some(cancel_flag),
                     ..Default::default()
                 },
                 executor,
@@ -707,12 +707,12 @@ impl SearchEverywhereDelegate {
         let executor = cx.background_executor().clone();
         cx.background_spawn(async move {
             let mut matches = fuzzy::match_strings(
-                &candidates,
+                Arc::new(candidates),
                 &query,
                 false,
                 true,
                 MAX_TAB_RESULTS,
-                &cancel_flag,
+                cancel_flag,
                 executor,
             )
             .await;
@@ -767,12 +767,12 @@ impl SearchEverywhereDelegate {
         let executor = cx.background_executor().clone();
         cx.background_spawn(async move {
             fuzzy::match_strings(
-                &candidates,
+                candidates,
                 &query,
                 false,
                 true,
                 MAX_TAB_RESULTS,
-                &cancel_flag,
+                cancel_flag,
                 executor,
             )
             .await
